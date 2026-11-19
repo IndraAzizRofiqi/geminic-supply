@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Geminic Supply</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .sub-title {
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* FORM MANAGEMENT CONTAINER */
+        .form-container {
+            background: #111;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #222;
+        }
+
+        .form-container h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            background: #222;
+            border: 1px solid #333;
+            padding: 10px;
+            color: #fff;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #111;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #222;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #151515;
+            color: #ffffff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .prod-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #222;
+        }
+
+        /* INPUTS IN TABLE FOR EDITING */
+        table input[type="text"], table input[type="number"], table select {
+            background: #222;
+            border: 1px solid #333;
+            padding: 8px;
+            color: #fff;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        table input[type="number"] {
+            width: 80px;
+            text-align: center;
+        }
+
+        /* BUTTONS */
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .btn-add {
+            background: #fff;
+            color: #000;
+            padding: 12px 25px;
+            font-size: 14px;
+        }
+
+        .btn-add:hover {
+            background: #ccc;
+        }
+
+        .btn-status {
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .status-tersedia {
+            background: #28a745;
+        }
+
+        .status-habis {
+            background: #dc3545;
+        }
+
+        .btn-delete {
+            background: #cc3333;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #990000;
+        }
+
+        .btn-save {
+            background: #007bff;
+            color: white;
+            padding: 15px 40px;
+            font-size: 14px;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        .btn-save:hover {
+            background: #0056b3;
+        }
+
+        .btn-logout {
+            background: #333;
+            color: #fff;
+            padding: 8px 15px;
+            font-size: 12px;
+            float: right;
+        }
+
+        .btn-logout:hover {
+            background: #cc3333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn-logout" onclick="logout()">LOGOUT</button>
+    <h1>GEMINIC SUPPLY</h1>
+    <p class="sub-title">Sistem Manajemen Stok & Katalog Gudang utama</p>
+
+    <div class="form-container">
+        <h2>Tambah Produk Baru</h2>
+        <form id="form-tambah-produk" onsubmit="tambahProdukBaru(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Produk</label>
+                    <input type="text" id="new-name" placeholder="Contoh: HOODIE GOTHIC BLACK" required>
+                </div>
+                <div class="form-group">
+                    <label>Harga (IDR)</label>
+                    <input type="number" id="new-price" placeholder="Contoh: 599000" required>
+                </div>
+                <div class="form-group">
+                    <label>Path Gambar</label>
+                    <input type="text" id="new-img" placeholder="Contoh: Images/CHMB/CHMB_1-1.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="new-category">
+                        <option value="outerwear">Outerwear</option>
+                        <option value="knitwear">Knitwear</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kuantitas Awal</label>
+                    <input type="number" id="new-qty" min="0" value="10" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-add">Tambah Barang</button>
+        </form>
+    </div>
+
+    <h2>Daftar Inventory & Edit Produk</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Gambar</th>
+                <th>Nama Produk (Bisa Diedit)</th>
+                <th>Kategori</th>
+                <th>Harga Satuan (IDR)</th>
+                <th>Kuantitas</th>
+                <th>Status</th>
+                <th>Aksi Status</th>
+                <th>Hapus</th>
+            </tr>
+        </thead>
+        <tbody id="inventory-table-body">
+            </tbody>
+    </table>
+
+    <button class="btn-save" onclick="simpanPerubahan()">SIMPAN SEMUA PERUBAHAN</button>
+
+    <script>
+        // Array Dummy Default Data
+        const defaultInventory = [
+            { id: 1, name: 'KNIT LONG-SLEVE DLS PINK', category: 'knitwear', price: 899000, img: 'Images/DSL/image_1-2.jpg', stock: 'Tersedia', qty: 12 },
+            { id: 2, name: 'ZIP HOODIE BOXY BLACK SNS-B x CALLE', category: 'outerwear', price: 599000, img: 'Images/SNSB/SNSB_1-1.jpg', stock: 'Tersedia', qty: 8 },
+            { id: 3, name: 'HOODIE BOXY BLACK SNS-B x CALLE', category: 'outerwear', price: 750000, img: 'Images/SNSB/SNSB_1-2.jpg', stock: 'Tersedia', qty: 5 },
+            { id: 4, name: 'HOODIE CHMB BEDSTAR BLACK', category: 'outerwear', price: 779000, img: 'Images/CHMB/CHMB_1-1.jpg', stock: 'Tersedia', qty: 15 },
+            { id: 5, name: 'ZIP HOODIE CHMB de PRFC BLACK', category: 'outerwear', price: 729000, img: 'Images/CHMB/CHMB_1-2.jpg', stock: 'Tersedia', qty: 4 },
+            { id: 6, name: 'HOODIE CHMB de PRFC WHITE', category: 'outerwear', price: 649000, img: 'Images/CHMB/CHMB_1-3.jpg', stock: 'Tersedia', qty: 9 },
+            { id: 7, name: 'HOODIE CHMB BEDSTAR WHITE', category: 'outerwear', price: 649000, img: 'Images/CHMB/CHMB_1-4.jpg', stock: 'Tersedia', qty: 7 },
+            { id: 8, name: 'HOODIE KISS ME BLACK', category: 'outerwear', price: 629000, img: 'Images/TELEPATI.CHE/TELEPATI_1-1.jpg', stock: 'Tersedia', qty: 11 },
+            { id: 9, name: 'HOODIE KISS ME WHITE', category: 'outerwear', price: 589000, img: 'Images/TELEPATI.CHE/TELEPATI_1-2.jpg', stock: 'Tersedia', qty: 3 },
+            { id: 10, name: 'TRACK TOP SNS-B x CALLE', category: 'outerwear', price: 499000, img: 'Images/SNSB/SNSB_1-3.jpg', stock: 'Tersedia', qty: 14 }
+        ];
+
+        // Inisialisasi awal database lokal jika kosong
+        if (!localStorage.getItem('geminic_inventory')) {
+            localStorage.setItem('geminic_inventory', JSON.stringify(defaultInventory));
+        }
+
+        // FUNGSI UTAMA: TAMPILKAN DATA (RENDER TABLE) + INTEGRASI EDIT INPUTS
+        function renderAdminTable() {
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory')) || [];
+            const tableBody = document.getElementById('inventory-table-body');
+            tableBody.innerHTML = "";
+
+            inventory.forEach((produk, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${produk.img}" class="prod-img" onerror="this.src='logo.png'"></td>
+                    
+                    <td>
+                        <input type="text" value="${produk.name}" onchange="updateFieldData(${index}, 'name', this.value)">
+                    </td>
+                    
+                    <td>
+                        <select onchange="updateFieldData(${index}, 'category', this.value)">
+                            <option value="outerwear" ${produk.category === 'outerwear' ? 'selected' : ''}>Outerwear</option>
+                            <option value="knitwear" ${produk.category === 'knitwear' ? 'selected' : ''}>Knitwear</option>
+                            <option value="accessories" ${produk.category === 'accessories' ? 'selected' : ''}>Accessories</option>
+                        </select>
+                    </td>
+                    
+                    <td>
+                        <input type="number" value="${produk.price}" onchange="updateFieldData(${index}, 'price', this.value)">
+                    </td>
+                    
+                    <td>
+                        <input type="number" min="0" value="${produk.qty}" onchange="updateQtyData(${index}, this.value)">
+                    </td>
+                    
+                    <td>
+                        <span style="padding: 4px 8px; border-radius:3px; font-size:11px; font-weight:bold; background:${produk.stock === 'Tersedia' ? '#28a745' : '#dc3545'}">
+                            ${produk.stock.toUpperCase()}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-status ${produk.stock === 'Tersedia' ? 'status-tersedia' : 'status-habis'}" onclick="toggleStatusBarang(${index})">
+                            ${produk.stock === 'Tersedia' ? 'Set Habis' : 'Set Tersedia'}
+                        </button>
+                    </td>
+                    
+                    <td>
+                        <button class="btn-delete" onclick="hapusProduk(${index})"><i class="fas fa-trash"></i> Hapus</button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // IMPLEMENTASI FUNGSI 1: TAMBAH PRODUK BARU
+        function tambahProdukBaru(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('new-name').value;
+            const price = parseInt(document.getElementById('new-price').value);
+            const img = document.getElementById('new-img').value;
+            const category = document.getElementById('new-category').value;
+            const qty = parseInt(document.getElementById('new-qty').value);
+            const stock = qty > 0 ? "Tersedia" : "Habis";
+
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory'));
+            const nextId = inventory.length > 0 ? Math.max(...inventory.map(p => p.id)) + 1 : 1;
+
+            const produkBaru = {
+                id: nextId,
+                name: name,
+                category: category,
+                price: price,
+                img: img,
+                stock: stock,
+                qty: qty
+            };
+
+            inventory.push(produkBaru);
+            localStorage.setItem('geminic_inventory', JSON.stringify(inventory));
+
+            document.getElementById('form-tambah-produk').reset();
+            document.getElementById('new-qty').value = "10";
+
+            alert(`Produk "${name}" berhasil ditambahkan!`);
+            renderAdminTable();
+        }
+
+        // IMPLEMENTASI FUNGSI 2: EDIT UTILITY (Melacak perubahan ketikan user di tabel)
+        function updateFieldData(index, field, value) {
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory'));
+            if (field === 'price') {
+                inventory[index][field] = parseInt(value) || 0;
+            } else {
+                inventory[index][field] = value;
+            }
+            localStorage.setItem('geminic_inventory', JSON.stringify(inventory));
+        }
+
+        // Sinkronisasi khusus kuantitas & auto ubah teks status ketersediaan
+        function updateQtyData(index, value) {
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory'));
+            const newQty = parseInt(value) || 0;
+            inventory[index].qty = newQty;
+            inventory[index].stock = newQty === 0 ? "Habis" : "Tersedia";
+            localStorage.setItem('geminic_inventory', JSON.stringify(inventory));
+            renderAdminTable(); // Render ulang badge warna status
+        }
+
+        // Toggle tombol status gudang cepat
+        function toggleStatusBarang(index) {
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory'));
+            if (inventory[index].stock === "Tersedia") {
+                inventory[index].stock = "Habis";
+                inventory[index].qty = 0;
+            } else {
+                inventory[index].stock = "Tersedia";
+                inventory[index].qty = 10;
+            }
+            localStorage.setItem('geminic_inventory', JSON.stringify(inventory));
+            renderAdminTable();
+        }
+
+        // IMPLEMENTASI FUNGSI 3: HAPUS PRODUK
+        function hapusProduk(index) {
+            const inventory = JSON.parse(localStorage.getItem('geminic_inventory'));
+            const namaProduk = inventory[index].name;
+
+            // Konfirmasi keamanan sebelum menghapus data
+            if (confirm(`Apakah kamu yakin ingin menghapus produk "${namaProduk}" dari katalog toko?`)) {
+                inventory.splice(index, 1); // Menghapus 1 baris index array terpilih
+                localStorage.setItem('geminic_inventory', JSON.stringify(inventory));
+                renderAdminTable(); // Refresh tabel setelah dihapus
+            }
+        }
+
+        function simpanPerubahan() {
+            alert("Sukses! Semua penyesuaian data produk tersimpan di database lokal.");
+            renderAdminTable();
+        }
+
+        function logout() {
+            
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userRole');
+            window.location.href = 'login.html';
+        }
+        // Render tabel otomatis saat halaman di-load awal
+        renderAdminTable();
+    </script>
+</body>
+
+</html>

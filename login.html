@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Geminic Supply</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #ffffff;
+            /* Putih bersih sesuai tema utama */
+            color: #000000;
+            /* Teks hitam */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Mencegah scrollbar akibat animasi love */
+            position: relative;
+        }
+
+        /* Container Kotak Login Minimalis */
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #000000;
+            /* Border hitam tipis */
+            padding: 40px;
+            border-radius: 16px;
+            /* Sudut tegas/kotak agar terlihat eksklusif */
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        /* Style Logo Gambar Patung/Brand */
+        .logo-gmnc {
+            width: 90px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #000000;
+            font-weight: 800;
+            margin: 0 0 5px 0;
+            letter-spacing: 4px;
+            /* Jarak teks renggang khas streetwear */
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .textbox {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .textbox label {
+            display: block;
+            font-size: 11px;
+            color: #000000;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+        }
+
+        .textbox input {
+            width: 100%;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #cccccc;
+            color: #000000;
+            border-radius: 8px;
+            /* Kotak tegas */
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .textbox input:focus {
+            border-color: #000000;
+            /* Border jadi hitam pekat saat diklik */
+        }
+
+        /* Tombol Hitam Tegas */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #000000;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #ffffff;
+            color: #000000;
+            /* Efek invert warna saat di-hover */
+        }
+
+        .info-akun {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        /* STYLING EFEK LOVE MINIMALIS (Hitam Transparan / Abu-Abu) */
+        .heart-particle {
+            position: absolute;
+            color: #ff0000;
+            /* Berwarna hitam pekat agar kontras dengan background putih */
+            font-size: 20px;
+            pointer-events: none;
+            animation: flyUp 4.5s linear forwards;
+            opacity: 0.15;
+            /* Dibuat sangat transparan agar mewah dan tidak norak */
+            z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.15;
+            }
+
+            85% {
+                opacity: 0.10;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.4) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <img src="logo.png" alt="Geminic Logo" class="logo-gmnc" onerror="this.style.display='none'">
+
+        <h2>GEMINIC SUPPLY </h2>
+        <div class="subtitle">AUTHENTICATION</div>
+
+        <form id="login-form">
+            <div class="textbox">
+                <label>USERNAME</label>
+                <input type="text" id="username" required placeholder="Enter username">
+            </div>
+            <div class="textbox">
+                <label>PASSWORD</label>
+                <input type="password" id="password" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn-login">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('i');
+            heart.classList.add('fas', 'fa-heart', 'heart-particle');
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            const size = Math.random() * 18 + 28; // Ukuran random 10px - 28px
+            heart.style.fontSize = size + "px";
+
+            const duration = Math.random() * 3 + 2.5; // Kecepatan melayang acak
+            heart.style.animationDuration = duration + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Memunculkan partikel hati hitam transparan setiap 400ms
+        setInterval(createHeart, 300);
+    </script>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

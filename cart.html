@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Geminic Supply</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Desain Khusus Halaman Keranjang & Checkout */
+        .cart-page {
+            padding: 120px 50px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .cart-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .cart-items {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .checkout-section {
+            flex: 1;
+            min-width: 300px;
+            background: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #eee;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-table th {
+            font-family: 'Syne', sans-serif;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            background: #fafafa;
+        }
+
+        .qty-input {
+            width: 50px;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #ff3333;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+        }
+
+        .btn-checkout {
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+            padding: 15px;
+            width: 100%;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-checkout:hover {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="side-menu" class="side-menu">
+        <a href="index.html">HOME</a>
+        <a href="aboutus.html">ABOUT</a>
+    </div>
+
+    <nav class="navbar">
+        <div class="menu-icon" id="menu-btn">
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+        </div>
+        <div style="color: white; font-weight: 900; letter-spacing: 5px; cursor:pointer;"
+            onclick="location.href='index.html'">GEMINIC SUPPLY</div>
+        <div class="nav-right">
+            <div class="keranjang" style="cursor: pointer;" onclick="location.href='cart.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count" style="color: white; margin-left: 5px; font-weight: bold;">0</span>
+            </div>
+            <div class="login" style="cursor: pointer;" onclick="location.href='login.html'">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-page">
+        <h1 style="font-family: 'Syne', sans-serif; letter-spacing: 2px;">YOUR SHOPPING BAG</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="checkout-section">
+                <h3 style="font-family: 'Syne', sans-serif; margin-bottom: 20px; letter-spacing: 1px;">DELIVERY DATA</h3>
+                
+                <form id="checkout-form" onsubmit="jalankanCheckoutWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="buyer-name">Full Name</label>
+                        <input type="text" id="buyer-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-phone">Phone Number</label>
+                        <input type="text" id="buyer-phone" placeholder="08123456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-address">Shipping Address</label>
+                        <textarea id="buyer-address" rows="4" placeholder="Street Name, City, Postal Code" required></textarea>
+                    </div>
+
+                    <div style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
+                            <span>GRAND TOTAL:</span>
+                            <span id="cart-grand-total">IDR 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-checkout">Checkout via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 GEMINIC SUPPLY. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Ambil data keranjang dari memori browser
+        let localCart = JSON.parse(localStorage.getItem('geminic_cart')) || [];
+
+            // FUNGSI UTAMA: CHECKOUT WHATSAPP + VALIDASI LOGIN
+            function jalankanCheckoutWhatsApp(e) {
+                e.preventDefault(); // Mencegah reload halaman
+
+                // 1. CEK APAKAH USER SUDAH LOGIN
+                const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+                if (isLoggedIn !== 'true') {
+                    alert("Anda belum login! Silakan login terlebih dahulu untuk melakukan checkout.");
+                    sessionStorage.setItem('redirectAfterLogin', 'cart.html');
+                    window.location.href = 'login.html';
+                    return; // STOP di sini, jangan lanjut checkout
+                }
+
+                // 2. CEK APAKAH KERANJANG KOSONG
+                if (localCart.length === 0) {
+                    alert("Keranjang kamu kosong! Silakan pilih produk terlebih dahulu.");
+                    return;
+                }
+
+                const name = document.getElementById('buyer-name').value;
+                const phone = document.getElementById('buyer-phone').value;
+                const address = document.getElementById('buyer-address').value;
+
+                // Susun teks list barang belanjaan
+                let itemText = "";
+                let grandTotal = 0;
+
+                localCart.forEach((item, idx) => {
+                    itemText += `${idx + 1}. ${item.name} (${item.quantity}x)\n`;
+                    grandTotal += (item.price * item.quantity);
+                });
+
+                // Nomor WhatsApp Toko
+                const whatsappNumber = "6283135226411";
+
+                const message = `*ORDER - GEMINIC SUPPLY*\n=========================\n\n${itemText}\n*TOTAL:* IDR ${grandTotal.toLocaleString('id-ID')}\n\n*DATA PENGIRIMAN:*\n- *Nama:* ${name}\n- *No. HP:* ${phone}\n- *Alamat:* ${address}\n\nHalo admin, mohon konfirmasi pesanan dan instruksi pembayarannya ya, terima kasih!`;
+
+                const encodeMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeMessage}`;
+
+                // Kosongkan keranjang
+                localStorage.removeItem('geminic_cart');
+                localCart = [];
+
+                            // Tambahkan nilai belanjaan ke akumulasi pemasukan toko untuk Owner
+                let revenueSekarang = parseInt(localStorage.getItem('geminic_total_revenue')) || 4850000;
+                revenueSekarang += grandTotal;
+                localStorage.setItem('geminic_total_revenue', revenueSekarang);
+
+                // Arahkan ke WhatsApp
+                window.location.href = whatsappUrl;
+
+                // Refresh tampilan keranjang
+                displayCart();
+                if (typeof updateCartCount === 'function') updateCartCount();
+            }
+
+        // Fungsi menampilkan isi keranjang ke dalam tabel HTML
+        function displayCart() {
+            const tableBody = document.getElementById('cart-table-body');
+            const totalElement = document.getElementById('cart-grand-total');
+            
+            if (!tableBody) return;
+            tableBody.innerHTML = "";
+            
+            let grandTotal = 0;
+
+            if (localCart.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 30px; color: #666;">Keranjang belanja kamu masih kosong.</td></tr>`;
+                totalElement.innerText = "IDR 0";
+                return;
+            }
+
+            localCart.forEach((item, index) => {
+                const subTotal = item.price * item.quantity;
+                grandTotal += subTotal;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.image}" class="cart-item-img" onerror="this.src='logo.png'"></td>
+                    <td style="font-weight: 600;">${item.name}</td>
+                    <td>IDR ${item.price.toLocaleString('id-ID')}</td>
+                    <td>
+                        <input type="number" class="qty-input" min="1" value="${item.quantity}" onchange="ubahQtyKeranjang(${index}, this.value)">
+                    </td>
+                    <td style="font-weight: 600;">IDR ${subTotal.toLocaleString('id-ID')}</td>
+                    <td>
+                        <button class="btn-remove" onclick="hapusItemKeranjang(${index})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            totalElement.innerText = "IDR " + grandTotal.toLocaleString('id-ID');
+        }
+
+        // Fungsi mengubah jumlah kuantitas langsung dari tabel
+        function ubahQtyKeranjang(index, value) {
+            const newQty = parseInt(value) || 1;
+            localCart[index].quantity = newQty;
+            localStorage.setItem('geminic_cart', JSON.stringify(localCart));
+            displayCart();
+            if (typeof updateCartCount === 'function') updateCartCount();
+        }
+
+        // Fungsi menghapus item dari keranjang
+        function hapusItemKeranjang(index) {
+            localCart.splice(index, 1);
+            localStorage.setItem('geminic_cart', JSON.stringify(localCart));
+            displayCart();
+            if (typeof updateCartCount === 'function') updateCartCount();
+        }
+
+      
+        // Jalankan render tabel saat pertama kali dibuka
+        document.addEventListener('DOMContentLoaded', displayCart);
+    </script>
+</body>
+
+</html>
